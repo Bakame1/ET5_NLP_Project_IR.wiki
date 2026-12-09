@@ -1,42 +1,35 @@
-# FAQ et dépannage
+# Moteur de Recherche d'Information - Projet ET5_NLP
 
-## Questions fréquentes
+Bienvenue sur le wiki du projet **Information Retrieval** réalisé par **Titouan BEAUVERGER**, **Morgan PHILIPPE** et **Marko BABIC**.
 
-### Le prétraitement est-il obligatoire ?
+## Présentation
 
-Oui, il est nécessaire pour nettoyer le bruit Wikipédia et améliorer la qualité des résultats. Cependant, les résultats sont mis en cache dans `preprocessed_data.pkl`, donc vous n'avez pas à le refaire à chaque exécution.
+Ce projet implémente un moteur de recherche d'information sur un corpus de **2000 articles Wikipédia** en français. Il combine deux approches complémentaires :
 
-### Puis-je utiliser un autre modèle de cross-encoder ?
+- **TF-IDF + Similarité Cosinus** pour une récupération rapide des documents candidats.
+- **Cross-Encoder (Reranking)** pour un classement sémantique précis des résultats.
 
-Oui, vous pouvez modifier le nom du modèle dans le code (par exemple, `cross-encoder/ms-marco-MiniLM-L12-v2` pour un modèle plus grand et plus précis, mais plus lent).
+L'objectif est de répondre à des requêtes en retournant les documents les plus pertinents, avec une évaluation quantitative des performances via des métriques standards (P@k, R@k, MRR, MAP).
 
-### Combien de temps prend l'évaluation complète ?
+## Fonctionnalités principales
 
-Avec le reranking activé, l'évaluation sur 50 requêtes peut prendre environ **1 à 2 minutes**. Sans reranking, elle est beaucoup plus rapide (quelques secondes).
+- **Interface Streamlit** interactive pour la recherche et l'évaluation.
+- **Pipeline en ligne de commande** pour l'automatisation.
+- **Prétraitement avancé** : nettoyage du bruit Wikipédia, lemmatisation, suppression des stop words avec spaCy.
+- **Indexation TF-IDF** avec index inversé pour accélérer les recherches.
+- **Reranking sémantique** avec le modèle `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+- **Évaluation** complète avec les métriques P@k, R@k, MRR et MAP.
 
-### Comment ajouter de nouveaux documents au corpus ?
+## Navigation dans le wiki
 
-Placez les nouveaux fichiers `.txt` dans le répertoire `wiki_split_extract_2k/`, puis forcez le prétraitement et le recalcul du TF-IDF avec les options `--force-preprocess` et `--force-tfidf`.
+Utilisez la barre latérale (sidebar) à gauche pour naviguer entre les différentes sections du projet.
 
-## Problèmes courants
+## Résultats clés
 
-### Erreur : « Le modèle spaCy fr_core_news_sm n'est pas trouvé »
+- **MRR** : 0.9621
+- **MAP** : 0.9621
+- **P@1** : 0.9592
+- **R@5** : 0.9592
+- **R@10** : 0.9796
 
-Solution : exécutez `python -m spacy download fr_core_news_sm`.
-
-### Erreur : « Le fichier preprocessed_data.pkl est corrompu »
-
-Solution : supprimez le fichier et relancez le prétraitement avec `--force-preprocess`.
-
-### Le reranking est trop lent
-
-Solution : réduisez la valeur de `top-k` (par exemple, à 15 ou 20) ou désactivez le reranking.
-
-### Les scores de similarité sont tous à 0
-
-Cela peut se produire si la requête ne contient que des stop words ou des termes absents du vocabulaire. Essayez avec une requête plus spécifique.
-
-## Support
-
-Pour toute question, veuillez ouvrir une issue sur le dépôt GitHub :  
-[https://github.com/Bakame1/ET5_NLP_Project_IR/issues](https://github.com/Bakame1/ET5_NLP_Project_IR/issues)
+Le système identifie le document pertinent en première position dans plus de 95 % des cas.
