@@ -25,13 +25,13 @@ L'objectif est de répondre à des requêtes en retournant les documents les plu
 - [Installation](Installation) : comment installer et configurer le projet.
 - [Utilisation](Utilisation) : guide d'utilisation de l'interface et de la ligne de commande.
 - [Architecture](Architecture) : description des fichiers et de la structure du projet.
-- [Pipeline de recherche](Pipeline-de-recherche) : explication détaillée des étapes du pipeline.
-- [Prétraitement](Pretraitement) : détails sur le nettoyage et la tokenisation des données.
-- [Indexation et TF-IDF](Indexation-TF-IDF) : fonctionnement de l'indexation et du modèle TF-IDF.
+- [PipelineRecherche](PipelineRecherche) : explication détaillée des étapes du pipeline.
+- [Pretraitement](Pretraitement) : détails sur le nettoyage et la tokenisation des données.
+- [IndexationTFIDF](IndexationTFIDF) : fonctionnement de l'indexation et du modèle TF-IDF.
 - [Reranking](Reranking) : utilisation du cross-encoder pour améliorer la pertinence.
-- [Évaluation](Evaluation) : métriques et résultats obtenus.
-- [Interface Streamlit](Interface-Streamlit) : description de l'interface utilisateur.
-- [FAQ et dépannage](FAQ) : problèmes courants et solutions.
+- [Evaluation](Evaluation) : métriques et résultats obtenus.
+- [InterfaceStreamlit](InterfaceStreamlit) : description de l'interface utilisateur.
+- [FAQ](FAQ) : problèmes courants et solutions.
 
 ## Résultats clés
 
